@@ -1,0 +1,24 @@
+# ============================================================
+# ChatMCP / Claude Desktop MCP Server 配置
+# 将本文件对应部分合并到你的 MCP 客户端配置中
+# ============================================================
+
+mcpServers:
+  # --- DateTime Toolkit（本项目）---
+  datetime-toolkit:
+    type: streamable_http
+    url: http://127.0.0.1:8000/mcp
+
+  # --- 可选：远程必应搜索（ModelScope 托管）---
+  bing-cn-mcp-server:
+    type: streamable_http
+    url: https://mcp.api-inference.modelscope.net/510fd502b7fe43/mcp
+
+# ============================================================
+# 如果你用的是 stdio 模式（FastMCP 支持自动拉起），用下面这种格式：
+# ============================================================
+# mcpServers:
+#   datetime-toolkit-stdio:
+#     command: python
+#     args: ["C:/Users/you/.../mcp/server.py"]
+#     # FastMCP 会检测到没有 transport 参数时默认走 stdio

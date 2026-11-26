@@ -1,0 +1,3 @@
+# MCP Python SDK（官方）
+# 已包含 FastMCP 高层 API、stdio/sse/streamable_http 三种传输支持
+mcp>=1.24.0
