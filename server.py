@@ -12,6 +12,7 @@ DateTime Toolkit —— 一个面向 AI Agent 的日期时间 MCP Server
 传输协议：streamable_http，默认监听 http://127.0.0.1:8000/mcp
 """
 
+import os
 from datetime import date, datetime, timedelta
 from typing import Optional
 
@@ -22,8 +23,8 @@ from mcp.server.fastmcp import FastMCP
 # ---------------------------------------------------------------------------
 mcp = FastMCP(
     "datetime-toolkit",
-    host="127.0.0.1",
-    port=8000,
+    host=os.getenv("HOST", "127.0.0.1"),
+    port=int(os.getenv("PORT", "8000")),
 )
 
 
@@ -183,9 +184,15 @@ def is_leap_year(year: int) -> bool:
 # ---------------------------------------------------------------------------
 # 入口
 # ---------------------------------------------------------------------------
-if __name__ == "__main__":
+def main() -> None:
+    host = os.getenv("HOST", "127.0.0.1")
+    port = int(os.getenv("PORT", "8000"))
     print("=" * 56)
     print("  DateTime Toolkit MCP Server  (6 tools)")
-    print("  streamable_http on http://127.0.0.1:8000/mcp")
+    print(f"  streamable_http on http://{host}:{port}/mcp")
     print("=" * 56)
     mcp.run(transport="streamable-http")
+
+
+if __name__ == "__main__":
+    main()
